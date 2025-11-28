@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HR Email Tool</title>
+    <style>
+        body { font-family: Arial; background: #f0f0f0; }
+        .container { background: #fff; padding: 20px; margin: 50px auto; width: 400px; border-radius: 10px; }
+        input, button { width: 100%; padding: 10px; margin: 10px 0; }
+        .message { font-weight: bold; color: green; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>HR Email Response Tool</h2>
+        <form method="POST">
+            {% csrf_token %}
+            <input type="text" name="name" placeholder="Candidate Name" required>
+            <input type="email" name="email" placeholder="Candidate Email" required>
+            <input type="text" name="position" placeholder="Position Applied" required>
+            <label>Status:</label><br>
+            <input type="radio" name="status" value="selected" required> Selected
+            <input type="radio" name="status" value="rejected"> Rejected<br>
+            <button type="submit">Send Email</button>
+        </form>
+        {% if message %}
+        <p class="message">{{ message }}</p>
+        {% endif %}
+    </div>
+</body>
+</html>
